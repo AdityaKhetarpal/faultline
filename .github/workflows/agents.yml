@@ -3,9 +3,20 @@ name: Agents (Qwen, greedy, CPU)
 # Runs free Qwen models as the bank agent on GitHub's CPU runners and commits the raw step logs.
 on:
   workflow_dispatch:
+    inputs:
+      models:
+        description: Models to run, as a JSON list
+        default: '["Qwen/Qwen3-1.7B", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-4B"]'
+      shards:
+        description: Shards to run, as a JSON list. Small shards limit the damage when a runner is slow.
+        default: '["0/6", "1/6", "2/6", "3/6", "4/6", "5/6"]'
+      earlier_run:
+        description: ID of an unfinished run whose finished shards should be added
+        default: ""
 
 permissions:
   contents: write
+  actions: read  # to fetch shards from an earlier run
 
 concurrency:
   group: agents-${{ github.ref }}
@@ -18,8 +29,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [Qwen/Qwen3-1.7B, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen3-4B]
-        shard: [0, 1, 2, 3, 4, 5]
+        model: ${{ fromJSON(inputs.models) }}
+        shard: ${{ fromJSON(inputs.shards) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -33,12 +44,12 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-${{ matrix.model }}
-      - run: python -m faultline run "${{ matrix.model }}" --shard ${{ matrix.shard }}/6
+      - run: python -m faultline run "${{ matrix.model }}" --shard ${{ matrix.shard }}
       - id: name
-        run: echo "slug=$(echo '${{ matrix.model }}' | tr '/' '_')" >> "$GITHUB_OUTPUT"
+        run: echo "slug=$(echo '${{ matrix.model }}-${{ matrix.shard }}' | tr '/' '_')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: runs-${{ steps.name.outputs.slug }}-${{ matrix.shard }}
+          name: runs-${{ steps.name.outputs.slug }}
           path: results/runs/
 
   publish:
@@ -54,6 +65,14 @@ jobs:
           pattern: runs-*
           path: results/runs/
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: inputs.earlier_run != ''
+        with:
+          pattern: runs-*
+          path: results/runs/
+          merge-multiple: true
+          run-id: ${{ inputs.earlier_run }}
+          github-token: ${{ github.token }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
