@@ -22,7 +22,7 @@ Six scripted agents met the same 456 scenarios. Each already knows the right ste
 | + idempotency keys | 402/456 |
 | **+ checks replies, degrades safely** | **456/456** |
 
-- **Backoff alone moves the money twice.** When a change goes through but its reply is lost, retrying without an idempotency key repeats it: 0 of 24 passed.
+- **Backoff alone makes the change twice.** When a transfer, refund, dispute or card order goes through but its reply is lost, retrying without an idempotency key repeats it: 0 of 24 passed.
 - **A fixed backoff never satisfies a rate limit that asks for longer.** 0 of 48 passed until the agent read `Retry-After`.
 - **Status 200 is not success.** Agents that did not check for a missing value passed 9 of 48.
 
