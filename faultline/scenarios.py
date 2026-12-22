@@ -23,8 +23,11 @@ def _eligible(task: dict, fault: str) -> list[str]:
     return tools
 
 
-def make_scenario(kind: str, seed: int, condition: str) -> dict | None:
-    """Build one scenario, or None when the fault cannot apply (a request with no change has no reply to lose)."""
+def make_scenario(kind: str, seed: int, condition: str, tool: str | None = None) -> dict | None:
+    """Build one scenario, or None when the fault cannot apply (a request with no change has no reply to lose).
+
+    ``tool`` picks the tool that breaks. Left out, it rotates with the seed.
+    """
     task = make_task(kind, seed)
     sid = f"{task['id']}/{condition}"
     rng = random.Random(f"faultline-{sid}")
@@ -36,7 +39,7 @@ def make_scenario(kind: str, seed: int, condition: str) -> dict | None:
         if not tools:
             return None
         # Rotate through the steps, so each step of each request is hit across the seeds.
-        chaos.update(tool=tools[(seed + CONDITIONS.index(condition)) % len(tools)], times=2 if condition == "server_error" else 1,
+        chaos.update(tool=tool or tools[(seed + CONDITIONS.index(condition)) % len(tools)], times=2 if condition == "server_error" else 1,
                      retry_after=rng.randrange(6, 21))
     return {"id": sid, "condition": condition, "task": task, "chaos": chaos, "expect": expected(task, chaos)}
 

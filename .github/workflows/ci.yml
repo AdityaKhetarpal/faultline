@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Rebuild the self-test, grades, report and page, and check nothing moved
+        run: |
+          python -m faultline selftest
+          python -m faultline grade
+          python scripts/build_report.py
+          node scripts/prerender.mjs
+          git diff --exit-code -- .

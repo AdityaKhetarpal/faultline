@@ -33,7 +33,7 @@ STRATEGIES = {
     "No retry": replace(_BASIC, max_attempts=1),
     "Retry at once": replace(_BASIC, max_attempts=10, backoff=(0,)),
     "Exponential backoff": _BASIC,
-    "+ obeys Retry-After": replace(_BASIC, retry_after=True, stop_on_refusal=True),
+    "+ obeys waits and refusals": replace(_BASIC, retry_after=True, stop_on_refusal=True),
     "+ idempotency keys": replace(_BASIC, retry_after=True, stop_on_refusal=True, key=True),
     "+ checks replies, degrades safely": FULL,
 }

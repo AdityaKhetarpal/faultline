@@ -302,7 +302,7 @@
     "double-change": 34
    }
   },
-  "+ obeys Retry-After": {
+  "+ obeys waits and refusals": {
    "passed": 368,
    "by_condition": {
     "clean": [
