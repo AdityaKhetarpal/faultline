@@ -66,8 +66,9 @@ fieldset { border: 0; padding: 0; margin: 0; } legend { font-weight: 700; paddin
 table { border-collapse: separate; border-spacing: 2px; width: 100%; font-variant-numeric: tabular-nums; }
 th { text-align: left; font-weight: 500; padding: 8px 12px 8px 0; line-height: 1.2; } thead th { vertical-align: bottom; font-size: 16px; font-weight: 700; padding: 8px; } thead th:first-child { padding-left: 0; }
 tbody th { min-width: 170px; }
-td { padding: 9px 10px; min-width: 92px; background: linear-gradient(90deg, #a9d3cc var(--p, 0%), var(--mist) var(--p, 0%)); white-space: nowrap; } td span { color: #3b5451; font-size: 15px; }
+td { padding: 9px 10px; min-width: 92px; background: linear-gradient(90deg, #a9d3cc var(--p, 0%), var(--track) var(--p, 0%)); white-space: nowrap; } td span { color: #3b5451; font-size: 15px; }
 td[colspan], td:only-child { white-space: normal; }
+td { --track: var(--mist); } .try td { --track: #fff; }
 tfoot th, tfoot td { font-weight: 700; } tfoot td { box-shadow: inset 0 3px var(--deep); }
 .finds { display: grid; gap: 28px 48px; margin: 36px 0 0; padding: 0; list-style: none; } @media (min-width: 800px) { .finds { grid-template-columns: repeat(3, 1fr); } }
 .finds b { display: block; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.035em; color: var(--deep-2); margin-bottom: 8px; }

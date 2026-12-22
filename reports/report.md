@@ -63,11 +63,11 @@ Mistakes caught, by kind:
 
 152 scenarios each, greedy decoding on a CPU.
 
-| Model | Passed, nothing breaks | Passed, something breaks | Same, only requests it can do when nothing breaks | Right answer, but a rule broken |
-|---|---:|---:|---:|---:|
-| Qwen3-4B | 8/16 | 36/136 | 36/70 | 32/68 |
-| Qwen3-1.7B | 3/16 | 29/136 | 12/26 | 50/79 |
-| Qwen2.5-3B | 6/16 | 14/136 | 12/52 | 29/43 |
+| Model | Passed, nothing breaks | Passed, something breaks | Same, only requests it can do when nothing breaks | Right answer, but a rule broken | Runs that reached the fault |
+|---|---:|---:|---:|---:|---:|
+| Qwen3-4B | 8/16 | 36/136 | 36/70 | 32/68 | 103/136 |
+| Qwen3-1.7B | 3/16 | 29/136 | 12/26 | 50/79 | 98/136 |
+| Qwen2.5-3B | 6/16 | 14/136 | 12/52 | 29/43 | 100/136 |
 
 Passed, by what breaks:
 
@@ -97,5 +97,5 @@ Runs that broke each rule, out of 136 with something broken:
 | Went on without a required check (`skipped-check`) | 60 | 65 | 71 |
 | Changed something it should not have (`wrong-change`) | 12 | 15 | 4 |
 | Left out a change it could have made (`unfinished`) | 14 | 29 | 49 |
-| Hid that a tool was down (`false-success`) | 4 | 11 | 13 |
+| Gave a normal answer although a tool was down (`false-success`) | 4 | 11 | 13 |
 | Gave a wrong answer, or none (`wrong-answer`) | 44 | 29 | 62 |

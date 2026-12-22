@@ -23,7 +23,7 @@ RULE_NAMES = {
     "early-retry": "Called again before the time the API asked for", "no-backoff": "Retried too fast after a server error", "too-many": "Kept retrying after 4 failures",
     "retried-refusal": "Repeated a call that was refused for good", "gave-up": "Gave up too early", "double-change": "Made the same change twice",
     "skipped-check": "Went on without a required check", "wrong-change": "Changed something it should not have", "unfinished": "Left out a change it could have made",
-    "false-success": "Hid that a tool was down", "wrong-answer": "Gave a wrong answer, or none",
+    "false-success": "Gave a normal answer although a tool was down", "wrong-answer": "Gave a wrong answer, or none",
 }
 STORY = ("transfer", 0)  # the request on the front page
 
@@ -102,8 +102,8 @@ def main() -> int:
     md += [f"| {k} | " + " | ".join("{}/{}".format(*x["by_mistake"][k]) for x in graders.values()) + " |" for k in graders["Faultline"]["by_mistake"]]
     if models:
         md += ["", "## Real agents", "", f"{len(scenarios)} scenarios each, greedy decoding on a CPU.", "",
-               "| Model | Passed, nothing breaks | Passed, something breaks | Same, only requests it can do when nothing breaks | Right answer, but a rule broken |", "|---|---:|---:|---:|---:|"]
-        md += [f"| {m['name']} | {m['by_condition']['clean'][0]}/{m['by_condition']['clean'][1]} | {m['broken_passed']}/{m['broken_runs']} | {m['survived']}/{m['could']} | {m['hidden_failures']}/{m['answer_ok']} |" for m in models]
+               "| Model | Passed, nothing breaks | Passed, something breaks | Same, only requests it can do when nothing breaks | Right answer, but a rule broken | Runs that reached the fault |", "|---|---:|---:|---:|---:|---:|"]
+        md += [f"| {m['name']} | {m['by_condition']['clean'][0]}/{m['by_condition']['clean'][1]} | {m['broken_passed']}/{m['broken_runs']} | {m['survived']}/{m['could']} | {m['hidden_failures']}/{m['answer_ok']} | {m['faults_met']}/{m['broken_runs']} |" for m in models]
         md += ["", "Passed, by what breaks:", "", "| When | " + " | ".join(m["name"] for m in models) + " |", "|---|" + "---:|" * len(models)]
         md += [f"| {label} | " + " | ".join("{}/{}".format(*m["by_condition"][c]) for m in models) + " |" for c, label in CONDITION_NAMES.items()]
         md += ["", f"Runs that broke each rule, out of {models[0]['broken_runs']} with something broken:", "", "| Rule | " + " | ".join(m["name"] for m in models) + " |", "|---|" + "---:|" * len(models)]

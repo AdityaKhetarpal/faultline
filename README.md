@@ -26,7 +26,19 @@ Six scripted agents met the same 456 scenarios. Each already knows the right ste
 - **A fixed backoff never satisfies a rate limit that asks for longer.** 0 of 48 passed until the agent read `Retry-After`.
 - **Status 200 is not success.** Agents that did not check for a missing value passed 9 of 48.
 
-<!--models-->
+Three free Qwen models also ran as real agents, with every error rule in their instructions. Each met 16 requests with nothing broken and 136 with something broken:
+
+| Agent | Passed, nothing breaks | Passed, something breaks | Same, only requests it can do when nothing breaks |
+|---|---:|---:|---:|
+| Qwen3-4B | 8/16 | **36/136** | 36/70 |
+| Qwen3-1.7B | 3/16 | **29/136** | 12/26 |
+| Qwen2.5-3B | 6/16 | **14/136** | 12/52 |
+
+- **The best model moved money twice.** Both times a transfer went through but its reply was lost, Qwen3-4B waited correctly and then repeated it without the idempotency key it had been told to send.
+- **11 of the 73 runs that met a tool down for good hid it** and gave a normal answer. Qwen2.5-3B answered `INSUFFICIENT_FUNDS` when the balance look-up had failed.
+- **Qwen3-4B never gave up.** In all 12 runs where it met an outage it went past the 4 attempts it was allowed, doubling its wait each time.
+- **111 of the 190 right answers came from runs that broke a rule**, so an answer-only check would accept them.
+
 The grader was tested with one planted mistake at a time:
 
 | Grader | Mistakes caught | Correct runs wrongly failed |
@@ -89,6 +101,7 @@ The Qwen runs use GitHub's free CPU runners: **Actions → Agents → Run workfl
 - **Scripted agents never misread a request.** Their scores compare error handling only and say nothing about reasoning.
 - **One tool breaks at a time**, except in the random mix. Real outages often spread across services.
 - **A timeout is a 504 reply**, not a dropped connection.
+- **The model test is small.** There are two requests of each kind and decoding is greedy, so treat the model results as patterns, not precise rates. In 107 of the 408 runs with a fault, the agent never reached the broken tool.
 - **The bank is synthetic.**
 
 ## Layout
