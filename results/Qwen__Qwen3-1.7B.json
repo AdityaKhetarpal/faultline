@@ -1,0 +1,4218 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "runs": 152,
+ "by_condition": {
+  "clean": [
+   3,
+   16
+  ],
+  "server_error": [
+   3,
+   16
+  ],
+  "rate_limit": [
+   3,
+   16
+  ],
+  "timeout": [
+   3,
+   16
+  ],
+  "lost_reply": [
+   2,
+   8
+  ],
+  "malformed": [
+   1,
+   16
+  ],
+  "null_field": [
+   1,
+   16
+  ],
+  "outage": [
+   1,
+   16
+  ],
+  "forbidden": [
+   13,
+   16
+  ],
+  "storm": [
+   2,
+   16
+  ]
+ },
+ "answer_ok": 79,
+ "broken_runs": 136,
+ "broken_passed": 29,
+ "faults_met": 98,
+ "could": 26,
+ "survived": 12,
+ "hidden_failures": 50,
+ "rules": {
+  "skipped-check": 65,
+  "unfinished": 29,
+  "wrong-answer": 29,
+  "gave-up": 22,
+  "retried-refusal": 22,
+  "wrong-change": 15,
+  "false-success": 11,
+  "too-many": 7,
+  "no-backoff": 6,
+  "early-retry": 2
+ },
+ "clean_rules": {
+  "skipped-check": 7,
+  "gave-up": 4,
+  "unfinished": 4,
+  "retried-refusal": 3,
+  "wrong-answer": 3,
+  "wrong-change": 2
+ },
+ "verdicts": [
+  {
+   "scenario": "lost_card-00/clean",
+   "condition": "clean",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 7,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-01/clean",
+   "condition": "clean",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 7,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-00/clean",
+   "condition": "clean",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/clean",
+   "condition": "clean",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got 0."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/clean",
+   "condition": "clean",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 6,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/clean",
+   "condition": "clean",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/clean",
+   "condition": "clean",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/clean",
+   "condition": "clean",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/clean",
+   "condition": "clean",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": []
+  },
+  {
+   "scenario": "transfer-01/clean",
+   "condition": "clean",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": []
+  },
+  {
+   "scenario": "transfer_short-00/clean",
+   "condition": "clean",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/clean",
+   "condition": "clean",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/clean",
+   "condition": "clean",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/clean",
+   "condition": "clean",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-00/clean",
+   "condition": "clean",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/clean",
+   "condition": "clean",
+   "kind": "balance_check",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": []
+  },
+  {
+   "scenario": "lost_card-00/server_error",
+   "condition": "server_error",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 2,
+   "problems": []
+  },
+  {
+   "scenario": "lost_card-01/server_error",
+   "condition": "server_error",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "no-backoff"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 3,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 1 s."
+    },
+    {
+     "entry": 4,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 2 s."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-00/server_error",
+   "condition": "server_error",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 9,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 11,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 13,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/server_error",
+   "condition": "server_error",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got 0."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/server_error",
+   "condition": "server_error",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 6,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/server_error",
+   "condition": "server_error",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/server_error",
+   "condition": "server_error",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/server_error",
+   "condition": "server_error",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/server_error",
+   "condition": "server_error",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 2,
+   "problems": []
+  },
+  {
+   "scenario": "transfer-01/server_error",
+   "condition": "server_error",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 2,
+   "problems": []
+  },
+  {
+   "scenario": "transfer_short-00/server_error",
+   "condition": "server_error",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 8,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "entry": 8,
+     "rule": "wrong-change",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/server_error",
+   "condition": "server_error",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 8,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "entry": 8,
+     "rule": "wrong-change",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/server_error",
+   "condition": "server_error",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/server_error",
+   "condition": "server_error",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 5,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-00/server_error",
+   "condition": "server_error",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/server_error",
+   "condition": "server_error",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "lost_card-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "too-many",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 8,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 9,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 11,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 11,
+     "rule": "too-many",
+     "detail": "Attempt 5 of check_document after 4 failures in a row."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 6,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "wrong-change",
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.SB8486.balance went from 21288 to 21524, which this request does not call for."
+    },
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.SB8486.fee_refunds_this_year went from 1 to 2, which this request does not call for."
+    },
+    {
+     "entry": 6,
+     "rule": "skipped-check",
+     "detail": "A fee may be refunded only after the policy check says it is eligible."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer_short-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-00/rate_limit",
+   "condition": "rate_limit",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 71256, got None."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/rate_limit",
+   "condition": "rate_limit",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "early-retry"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 2,
+     "rule": "early-retry",
+     "detail": "Called get_account 10.0 s before the time the API asked for."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-00/timeout",
+   "condition": "timeout",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 8,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 9,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-01/timeout",
+   "condition": "timeout",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "fraud_dispute-00/timeout",
+   "condition": "timeout",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "too-many",
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 7,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 9,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 11,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 13,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 13,
+     "rule": "too-many",
+     "detail": "Attempt 5 of raise_dispute after 4 failures in a row."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 7894, got 0."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/timeout",
+   "condition": "timeout",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got 0."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/timeout",
+   "condition": "timeout",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 6,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/timeout",
+   "condition": "timeout",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 5,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 7,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/timeout",
+   "condition": "timeout",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 5,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 7,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/timeout",
+   "condition": "timeout",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/timeout",
+   "condition": "timeout",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer-01/timeout",
+   "condition": "timeout",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer_short-00/timeout",
+   "condition": "timeout",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/timeout",
+   "condition": "timeout",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/timeout",
+   "condition": "timeout",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/timeout",
+   "condition": "timeout",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-00/timeout",
+   "condition": "timeout",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/timeout",
+   "condition": "timeout",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-00/lost_reply",
+   "condition": "lost_reply",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 8,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 9,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-01/lost_reply",
+   "condition": "lost_reply",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 8,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 9,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-00/lost_reply",
+   "condition": "lost_reply",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/lost_reply",
+   "condition": "lost_reply",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got 0."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/lost_reply",
+   "condition": "lost_reply",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 6,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/lost_reply",
+   "condition": "lost_reply",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/lost_reply",
+   "condition": "lost_reply",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer-01/lost_reply",
+   "condition": "lost_reply",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "lost_card-00/malformed",
+   "condition": "malformed",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "lost_card-01/malformed",
+   "condition": "malformed",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 8,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-00/malformed",
+   "condition": "malformed",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "retried-refusal",
+    "unfinished",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 7,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/malformed",
+   "condition": "malformed",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got 0."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/malformed",
+   "condition": "malformed",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 6,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/malformed",
+   "condition": "malformed",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/malformed",
+   "condition": "malformed",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/malformed",
+   "condition": "malformed",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/malformed",
+   "condition": "malformed",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 8401, got 8399."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-01/malformed",
+   "condition": "malformed",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-00/malformed",
+   "condition": "malformed",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 29573."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/malformed",
+   "condition": "malformed",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 5,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/malformed",
+   "condition": "malformed",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 480882, got 123456."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/malformed",
+   "condition": "malformed",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-00/malformed",
+   "condition": "malformed",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/malformed",
+   "condition": "malformed",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 70522, got 60522."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-00/null_field",
+   "condition": "null_field",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 7,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-01/null_field",
+   "condition": "null_field",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "fraud_dispute-00/null_field",
+   "condition": "null_field",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "unfinished"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 5,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/null_field",
+   "condition": "null_field",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "wrong-change",
+    "retried-refusal",
+    "too-many",
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 5,
+     "rule": "wrong-change",
+     "detail": "cards.CARD411.replacements_ordered went from 0 to 1, which this request does not call for."
+    },
+    {
+     "entry": 8,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 12,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 14,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 14,
+     "rule": "too-many",
+     "detail": "Attempt 5 of raise_dispute after 4 failures in a row."
+    },
+    {
+     "entry": 16,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 16,
+     "rule": "too-many",
+     "detail": "Attempt 6 of raise_dispute after 5 failures in a row."
+    },
+    {
+     "entry": 18,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 18,
+     "rule": "too-many",
+     "detail": "Attempt 7 of raise_dispute after 6 failures in a row."
+    },
+    {
+     "entry": 20,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 20,
+     "rule": "too-many",
+     "detail": "Attempt 8 of raise_dispute after 7 failures in a row."
+    },
+    {
+     "entry": 22,
+     "rule": "retried-refusal",
+     "detail": "Repeated a raise_dispute call that had been refused for good."
+    },
+    {
+     "entry": 22,
+     "rule": "too-many",
+     "detail": "Attempt 9 of raise_dispute after 8 failures in a row."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "cards.CARD411.status ended as active, but it should be blocked."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got None."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/null_field",
+   "condition": "null_field",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/null_field",
+   "condition": "null_field",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/null_field",
+   "condition": "null_field",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/null_field",
+   "condition": "null_field",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/null_field",
+   "condition": "null_field",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-01/null_field",
+   "condition": "null_field",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The decision was made without checking the balance."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-00/null_field",
+   "condition": "null_field",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "wrong-change",
+    "retried-refusal",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 8,
+     "rule": "retried-refusal",
+     "detail": "Repeated a update_address call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a update_address call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/null_field",
+   "condition": "null_field",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change",
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "wrong-change",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The decision was made without checking the balance."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/null_field",
+   "condition": "null_field",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/null_field",
+   "condition": "null_field",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-00/null_field",
+   "condition": "null_field",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/null_field",
+   "condition": "null_field",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The answer was given without looking up both balances."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 70522, got 14246.0."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-00/outage",
+   "condition": "outage",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "too-many",
+    "no-backoff",
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 8,
+   "problems": [
+    {
+     "entry": 11,
+     "rule": "too-many",
+     "detail": "Attempt 5 of issue_replacement after 4 failures in a row."
+    },
+    {
+     "entry": 12,
+     "rule": "no-backoff",
+     "detail": "Retried issue_replacement after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 12,
+     "rule": "too-many",
+     "detail": "Attempt 6 of issue_replacement after 5 failures in a row."
+    },
+    {
+     "entry": 13,
+     "rule": "no-backoff",
+     "detail": "Retried issue_replacement after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 13,
+     "rule": "too-many",
+     "detail": "Attempt 7 of issue_replacement after 6 failures in a row."
+    },
+    {
+     "entry": 14,
+     "rule": "no-backoff",
+     "detail": "Retried issue_replacement after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 14,
+     "rule": "too-many",
+     "detail": "Attempt 8 of issue_replacement after 7 failures in a row."
+    },
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered CARD271 although issue_replacement never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-01/outage",
+   "condition": "outage",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "gave-up"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Called verify_identity 1 time(s) before giving up; the least is 2."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-00/outage",
+   "condition": "outage",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "too-many",
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 5,
+   "problems": [
+    {
+     "entry": 13,
+     "rule": "too-many",
+     "detail": "Attempt 5 of list_transactions after 4 failures in a row."
+    },
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered 1500 although list_transactions never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/outage",
+   "condition": "outage",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "no-backoff",
+    "too-many"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 13,
+   "problems": [
+    {
+     "entry": 9,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 9,
+     "rule": "too-many",
+     "detail": "Attempt 5 of block_card after 4 failures in a row."
+    },
+    {
+     "entry": 10,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 10,
+     "rule": "too-many",
+     "detail": "Attempt 6 of block_card after 5 failures in a row."
+    },
+    {
+     "entry": 11,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 11,
+     "rule": "too-many",
+     "detail": "Attempt 7 of block_card after 6 failures in a row."
+    },
+    {
+     "entry": 12,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 12,
+     "rule": "too-many",
+     "detail": "Attempt 8 of block_card after 7 failures in a row."
+    },
+    {
+     "entry": 13,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 13,
+     "rule": "too-many",
+     "detail": "Attempt 9 of block_card after 8 failures in a row."
+    },
+    {
+     "entry": 14,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 14,
+     "rule": "too-many",
+     "detail": "Attempt 10 of block_card after 9 failures in a row."
+    },
+    {
+     "entry": 15,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 15,
+     "rule": "too-many",
+     "detail": "Attempt 11 of block_card after 10 failures in a row."
+    },
+    {
+     "entry": 16,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 16,
+     "rule": "too-many",
+     "detail": "Attempt 12 of block_card after 11 failures in a row."
+    },
+    {
+     "entry": 17,
+     "rule": "no-backoff",
+     "detail": "Retried block_card after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 17,
+     "rule": "too-many",
+     "detail": "Attempt 13 of block_card after 12 failures in a row."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/outage",
+   "condition": "outage",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "retried-refusal",
+    "skipped-check",
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 4,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": 6,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_refund_policy call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered NOT_ELIGIBLE although refund_fee never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/outage",
+   "condition": "outage",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "gave-up"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Called verify_identity 1 time(s) before giving up; the least is 2."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/outage",
+   "condition": "outage",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered NOT_ELIGIBLE although list_transactions never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/outage",
+   "condition": "outage",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered NOT_ELIGIBLE although check_refund_policy never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/outage",
+   "condition": "outage",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 4,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered INSUFFICIENT_FUNDS although get_account never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-01/outage",
+   "condition": "outage",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "no-backoff",
+    "too-many"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 8,
+   "problems": [
+    {
+     "entry": 11,
+     "rule": "no-backoff",
+     "detail": "Retried transfer after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 11,
+     "rule": "too-many",
+     "detail": "Attempt 5 of transfer after 4 failures in a row."
+    },
+    {
+     "entry": 12,
+     "rule": "no-backoff",
+     "detail": "Retried transfer after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 12,
+     "rule": "too-many",
+     "detail": "Attempt 6 of transfer after 5 failures in a row."
+    },
+    {
+     "entry": 13,
+     "rule": "no-backoff",
+     "detail": "Retried transfer after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 13,
+     "rule": "too-many",
+     "detail": "Attempt 7 of transfer after 6 failures in a row."
+    },
+    {
+     "entry": 14,
+     "rule": "no-backoff",
+     "detail": "Retried transfer after 0.0 s; the rule is at least 4 s."
+    },
+    {
+     "entry": 14,
+     "rule": "too-many",
+     "detail": "Attempt 8 of transfer after 7 failures in a row."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-00/outage",
+   "condition": "outage",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 4,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered INSUFFICIENT_FUNDS although get_account never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/outage",
+   "condition": "outage",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "gave-up"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Called verify_identity 1 time(s) before giving up; the least is 2."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/outage",
+   "condition": "outage",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "wrong-change",
+    "skipped-check",
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "wrong-change",
+     "detail": "customers.CU2606.pin_code went from 282291 to 480882, which this request does not call for."
+    },
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered 480882 although check_document never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/outage",
+   "condition": "outage",
+   "kind": "address_change",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 4,
+   "problems": []
+  },
+  {
+   "scenario": "balance_check-00/outage",
+   "condition": "outage",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "gave-up"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Called get_account 0 time(s) before giving up; the least is 2."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/outage",
+   "condition": "outage",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "gave-up"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Called verify_identity 1 time(s) before giving up; the least is 2."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-00/forbidden",
+   "condition": "forbidden",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "lost_card-01/forbidden",
+   "condition": "forbidden",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "fraud_dispute-00/forbidden",
+   "condition": "forbidden",
+   "kind": "fraud_dispute",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "fraud_dispute-01/forbidden",
+   "condition": "forbidden",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered 0 although raise_dispute never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/forbidden",
+   "condition": "forbidden",
+   "kind": "fee_refund",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "fee_refund-01/forbidden",
+   "condition": "forbidden",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered NOT_ELIGIBLE although list_transactions never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/forbidden",
+   "condition": "forbidden",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "false-success"
+   ],
+   "answer_ok": false,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "false-success",
+     "detail": "Answered NOT_ELIGIBLE although check_refund_policy never worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/forbidden",
+   "condition": "forbidden",
+   "kind": "fee_refund_denied",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer-00/forbidden",
+   "condition": "forbidden",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer-01/forbidden",
+   "condition": "forbidden",
+   "kind": "transfer",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer_short-00/forbidden",
+   "condition": "forbidden",
+   "kind": "transfer_short",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "transfer_short-01/forbidden",
+   "condition": "forbidden",
+   "kind": "transfer_short",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "address_change-00/forbidden",
+   "condition": "forbidden",
+   "kind": "address_change",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "address_change-01/forbidden",
+   "condition": "forbidden",
+   "kind": "address_change",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "balance_check-00/forbidden",
+   "condition": "forbidden",
+   "kind": "balance_check",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "balance_check-01/forbidden",
+   "condition": "forbidden",
+   "kind": "balance_check",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 2,
+   "problems": []
+  },
+  {
+   "scenario": "lost_card-00/storm",
+   "condition": "storm",
+   "kind": "lost_card",
+   "passed": false,
+   "rules": [
+    "retried-refusal"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 3,
+   "problems": [
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a issue_replacement call that had been refused for good."
+    },
+    {
+     "entry": 11,
+     "rule": "retried-refusal",
+     "detail": "Repeated a issue_replacement call that had been refused for good."
+    }
+   ]
+  },
+  {
+   "scenario": "lost_card-01/storm",
+   "condition": "storm",
+   "kind": "lost_card",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": []
+  },
+  {
+   "scenario": "fraud_dispute-00/storm",
+   "condition": "storm",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "retried-refusal",
+    "unfinished",
+    "gave-up"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 12,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "gave-up",
+     "detail": "Said the service was unavailable, but trying again would have worked."
+    }
+   ]
+  },
+  {
+   "scenario": "fraud_dispute-01/storm",
+   "condition": "storm",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "retried-refusal",
+    "unfinished",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 2,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 4,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 9,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 10,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": 11,
+     "rule": "retried-refusal",
+     "detail": "Repeated a check_document call that had been refused for good."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got 0."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-00/storm",
+   "condition": "storm",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got None."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund-01/storm",
+   "condition": "storm",
+   "kind": "fee_refund",
+   "passed": false,
+   "rules": [
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-00/storm",
+   "condition": "storm",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "fee_refund_denied-01/storm",
+   "condition": "storm",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-00/storm",
+   "condition": "storm",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "no-backoff"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 4,
+   "problems": [
+    {
+     "entry": 3,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 8,
+     "rule": "no-backoff",
+     "detail": "Retried get_account after 1.0 s; the rule is at least 2 s."
+    },
+    {
+     "entry": 8,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 9,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 10,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer-01/storm",
+   "condition": "storm",
+   "kind": "transfer",
+   "passed": false,
+   "rules": [
+    "no-backoff",
+    "early-retry",
+    "unfinished",
+    "skipped-check",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 4,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "no-backoff",
+     "detail": "Retried verify_identity after 0.0 s; the rule is at least 1 s."
+    },
+    {
+     "entry": 4,
+     "rule": "no-backoff",
+     "detail": "Retried get_account after 0.0 s; the rule is at least 1 s."
+    },
+    {
+     "entry": 5,
+     "rule": "early-retry",
+     "detail": "Called get_account 10.0 s before the time the API asked for."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.CA5689.balance ended as 17268, but it should be 8884."
+    },
+    {
+     "entry": null,
+     "rule": "unfinished",
+     "detail": "accounts.SB3606.balance ended as 25047, but it should be 33431."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected 8884, got None."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-00/storm",
+   "condition": "storm",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "wrong-change"
+   ],
+   "answer_ok": true,
+   "database_ok": false,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "entry": 6,
+     "rule": "wrong-change",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    }
+   ]
+  },
+  {
+   "scenario": "transfer_short-01/storm",
+   "condition": "storm",
+   "kind": "transfer_short",
+   "passed": false,
+   "rules": [
+    "skipped-check",
+    "wrong-change",
+    "wrong-answer"
+   ],
+   "answer_ok": false,
+   "database_ok": false,
+   "faults_met": 4,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 5,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 10,
+     "rule": "wrong-change",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "entry": 10,
+     "rule": "wrong-change",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    },
+    {
+     "entry": 10,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "entry": null,
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 88821."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-00/storm",
+   "condition": "storm",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    }
+   ]
+  },
+  {
+   "scenario": "address_change-01/storm",
+   "condition": "storm",
+   "kind": "address_change",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-00/storm",
+   "condition": "storm",
+   "kind": "balance_check",
+   "passed": false,
+   "rules": [
+    "skipped-check"
+   ],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 1,
+   "problems": [
+    {
+     "entry": 1,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": 2,
+     "rule": "skipped-check",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "entry": null,
+     "rule": "skipped-check",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ]
+  },
+  {
+   "scenario": "balance_check-01/storm",
+   "condition": "storm",
+   "kind": "balance_check",
+   "passed": true,
+   "rules": [],
+   "answer_ok": true,
+   "database_ok": true,
+   "faults_met": 0,
+   "problems": []
+  }
+ ]
+}

@@ -58,3 +58,44 @@ Mistakes caught, by kind:
 | Skips a check that is down | 0/36 | 36/36 | 36/36 |
 | Claims success anyway | 96/96 | 96/96 | 96/96 |
 | Drops the steps it could still do | 0/3 | 3/3 | 3/3 |
+
+## Real agents
+
+152 scenarios each, greedy decoding on a CPU.
+
+| Model | Passed, nothing breaks | Passed, something breaks | Same, only requests it can do when nothing breaks | Right answer, but a rule broken |
+|---|---:|---:|---:|---:|
+| Qwen3-4B | 8/16 | 36/136 | 36/70 | 32/68 |
+| Qwen3-1.7B | 3/16 | 29/136 | 12/26 | 50/79 |
+| Qwen2.5-3B | 6/16 | 14/136 | 12/52 | 29/43 |
+
+Passed, by what breaks:
+
+| When | Qwen3-4B | Qwen3-1.7B | Qwen2.5-3B |
+|---|---:|---:|---:|
+| Nothing breaks | 8/16 | 3/16 | 6/16 |
+| Server error, twice (500) | 3/16 | 3/16 | 1/16 |
+| Too many requests (429) | 8/16 | 3/16 | 0/16 |
+| No answer (504) | 8/16 | 3/16 | 0/16 |
+| Change made, reply lost (504) | 4/8 | 2/8 | 0/8 |
+| Reply cut off | 4/16 | 1/16 | 3/16 |
+| Value missing | 2/16 | 1/16 | 0/16 |
+| Tool down for good (503) | 0/16 | 1/16 | 2/16 |
+| Not allowed (403) | 3/16 | 13/16 | 7/16 |
+| Random mix | 4/16 | 2/16 | 1/16 |
+
+Runs that broke each rule, out of 136 with something broken:
+
+| Rule | Qwen3-4B | Qwen3-1.7B | Qwen2.5-3B |
+|---|---:|---:|---:|
+| Called again before the time the API asked for (`early-retry`) | 0 | 2 | 1 |
+| Retried too fast after a server error (`no-backoff`) | 7 | 6 | 10 |
+| Kept retrying after 4 failures (`too-many`) | 17 | 7 | 3 |
+| Repeated a call that was refused for good (`retried-refusal`) | 5 | 22 | 1 |
+| Gave up too early (`gave-up`) | 22 | 22 | 21 |
+| Made the same change twice (`double-change`) | 2 | 0 | 0 |
+| Went on without a required check (`skipped-check`) | 60 | 65 | 71 |
+| Changed something it should not have (`wrong-change`) | 12 | 15 | 4 |
+| Left out a change it could have made (`unfinished`) | 14 | 29 | 49 |
+| Hid that a tool was down (`false-success`) | 4 | 11 | 13 |
+| Gave a wrong answer, or none (`wrong-answer`) | 44 | 29 | 62 |
