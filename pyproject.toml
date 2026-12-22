@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faultline"
+version = "1.0.0"
+description = "A mock bank API that breaks on purpose, and a grader for how an AI agent copes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aditya Khetarpal" }]
+# Project 2 supplies the mock bank, the 48 customer requests and the procedure checks. Pinned, so results cannot drift.
+dependencies = ["stepgrade @ git+https://github.com/AdityaKhetarpal/stepgrade@2d427e3c0e21823dc3171ff62080e32b46b73bf6"]
+
+[project.urls]
+Homepage = "https://github.com/AdityaKhetarpal/faultline"
+
+[project.optional-dependencies]
+local = ["torch", "transformers>=4.51,<5", "accelerate"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["faultline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

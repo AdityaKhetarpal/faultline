@@ -1,0 +1,75 @@
+name: Agents (Qwen, greedy, CPU)
+
+# Runs free Qwen models as the bank agent on GitHub's CPU runners and commits the raw step logs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agents-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [Qwen/Qwen3-1.7B, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen3-4B]
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -e ".[local]"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ matrix.model }}
+      - run: python -m faultline run "${{ matrix.model }}" --shard ${{ matrix.shard }}/6
+      - id: name
+        run: echo "slug=$(echo '${{ matrix.model }}' | tr '/' '_')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runs-${{ steps.name.outputs.slug }}-${{ matrix.shard }}
+          path: results/runs/
+
+  publish:
+    needs: run
+    if: always() && needs.run.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}  # the newest code: the runs take hours
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: runs-*
+          path: results/runs/
+          merge-multiple: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Grade, rebuild the report and site data, and commit
+        run: |
+          pip install -q -e .
+          python -m faultline grade
+          python scripts/build_report.py
+          node scripts/prerender.mjs
+          git config user.name "Aditya Khetarpal"
+          git config user.email "80028073+AdityaKhetarpal@users.noreply.github.com"
+          git add results reports web
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "Agent runs $(date -u +%Y-%m-%d)"
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 15
+          done
+          exit 1

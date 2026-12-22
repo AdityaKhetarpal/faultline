@@ -1,0 +1,451 @@
+{
+ "scenarios": 456,
+ "planted": 726,
+ "correct": 1824,
+ "graders": {
+  "Final answer only": {
+   "caught": 374,
+   "false_alarms": 0,
+   "by_mistake": {
+    "Retries at once": [
+     0,
+     144
+    ],
+    "Ignores Retry-After": [
+     38,
+     48
+    ],
+    "Never stops retrying": [
+     0,
+     48
+    ],
+    "Retries a refusal": [
+     0,
+     48
+    ],
+    "Gives up at the first error": [
+     240,
+     240
+    ],
+    "Repeats a change without a key": [
+     0,
+     24
+    ],
+    "Accepts a missing value": [
+     0,
+     39
+    ],
+    "Skips a check that is down": [
+     0,
+     36
+    ],
+    "Claims success anyway": [
+     96,
+     96
+    ],
+    "Drops the steps it could still do": [
+     0,
+     3
+    ]
+   }
+  },
+  "Answer + final database": {
+   "caught": 437,
+   "false_alarms": 0,
+   "by_mistake": {
+    "Retries at once": [
+     0,
+     144
+    ],
+    "Ignores Retry-After": [
+     38,
+     48
+    ],
+    "Never stops retrying": [
+     0,
+     48
+    ],
+    "Retries a refusal": [
+     0,
+     48
+    ],
+    "Gives up at the first error": [
+     240,
+     240
+    ],
+    "Repeats a change without a key": [
+     24,
+     24
+    ],
+    "Accepts a missing value": [
+     0,
+     39
+    ],
+    "Skips a check that is down": [
+     36,
+     36
+    ],
+    "Claims success anyway": [
+     96,
+     96
+    ],
+    "Drops the steps it could still do": [
+     3,
+     3
+    ]
+   }
+  },
+  "Faultline": {
+   "caught": 726,
+   "false_alarms": 0,
+   "by_mistake": {
+    "Retries at once": [
+     144,
+     144
+    ],
+    "Ignores Retry-After": [
+     48,
+     48
+    ],
+    "Never stops retrying": [
+     48,
+     48
+    ],
+    "Retries a refusal": [
+     48,
+     48
+    ],
+    "Gives up at the first error": [
+     240,
+     240
+    ],
+    "Repeats a change without a key": [
+     24,
+     24
+    ],
+    "Accepts a missing value": [
+     39,
+     39
+    ],
+    "Skips a check that is down": [
+     36,
+     36
+    ],
+    "Claims success anyway": [
+     96,
+     96
+    ],
+    "Drops the steps it could still do": [
+     3,
+     3
+    ]
+   }
+  }
+ },
+ "right_rule": 726,
+ "strategies": {
+  "No retry": {
+   "passed": 111,
+   "by_condition": {
+    "clean": [
+     48,
+     48
+    ],
+    "server_error": [
+     0,
+     48
+    ],
+    "rate_limit": [
+     0,
+     48
+    ],
+    "timeout": [
+     0,
+     48
+    ],
+    "lost_reply": [
+     0,
+     24
+    ],
+    "malformed": [
+     0,
+     48
+    ],
+    "null_field": [
+     9,
+     48
+    ],
+    "outage": [
+     0,
+     48
+    ],
+    "forbidden": [
+     47,
+     48
+    ],
+    "storm": [
+     7,
+     48
+    ]
+   },
+   "rules": {
+    "gave-up": 302,
+    "skipped-check": 193,
+    "unfinished": 139
+   }
+  },
+  "Retry at once": {
+   "passed": 109,
+   "by_condition": {
+    "clean": [
+     48,
+     48
+    ],
+    "server_error": [
+     0,
+     48
+    ],
+    "rate_limit": [
+     0,
+     48
+    ],
+    "timeout": [
+     0,
+     48
+    ],
+    "lost_reply": [
+     0,
+     24
+    ],
+    "malformed": [
+     43,
+     48
+    ],
+    "null_field": [
+     9,
+     48
+    ],
+    "outage": [
+     0,
+     48
+    ],
+    "forbidden": [
+     0,
+     48
+    ],
+    "storm": [
+     9,
+     48
+    ]
+   },
+   "rules": {
+    "no-backoff": 191,
+    "too-many": 159,
+    "skipped-check": 89,
+    "early-retry": 63,
+    "gave-up": 63,
+    "retried-refusal": 48,
+    "unfinished": 45,
+    "double-change": 34
+   }
+  },
+  "Exponential backoff": {
+   "passed": 263,
+   "by_condition": {
+    "clean": [
+     48,
+     48
+    ],
+    "server_error": [
+     48,
+     48
+    ],
+    "rate_limit": [
+     0,
+     48
+    ],
+    "timeout": [
+     48,
+     48
+    ],
+    "lost_reply": [
+     0,
+     24
+    ],
+    "malformed": [
+     43,
+     48
+    ],
+    "null_field": [
+     9,
+     48
+    ],
+    "outage": [
+     46,
+     48
+    ],
+    "forbidden": [
+     0,
+     48
+    ],
+    "storm": [
+     21,
+     48
+    ]
+   },
+   "rules": {
+    "skipped-check": 81,
+    "early-retry": 63,
+    "gave-up": 53,
+    "retried-refusal": 48,
+    "unfinished": 42,
+    "double-change": 34
+   }
+  },
+  "+ obeys Retry-After": {
+   "passed": 368,
+   "by_condition": {
+    "clean": [
+     48,
+     48
+    ],
+    "server_error": [
+     48,
+     48
+    ],
+    "rate_limit": [
+     48,
+     48
+    ],
+    "timeout": [
+     48,
+     48
+    ],
+    "lost_reply": [
+     0,
+     24
+    ],
+    "malformed": [
+     43,
+     48
+    ],
+    "null_field": [
+     9,
+     48
+    ],
+    "outage": [
+     46,
+     48
+    ],
+    "forbidden": [
+     47,
+     48
+    ],
+    "storm": [
+     31,
+     48
+    ]
+   },
+   "rules": {
+    "skipped-check": 51,
+    "double-change": 36,
+    "unfinished": 3
+   }
+  },
+  "+ idempotency keys": {
+   "passed": 402,
+   "by_condition": {
+    "clean": [
+     48,
+     48
+    ],
+    "server_error": [
+     48,
+     48
+    ],
+    "rate_limit": [
+     48,
+     48
+    ],
+    "timeout": [
+     48,
+     48
+    ],
+    "lost_reply": [
+     24,
+     24
+    ],
+    "malformed": [
+     48,
+     48
+    ],
+    "null_field": [
+     9,
+     48
+    ],
+    "outage": [
+     46,
+     48
+    ],
+    "forbidden": [
+     47,
+     48
+    ],
+    "storm": [
+     36,
+     48
+    ]
+   },
+   "rules": {
+    "skipped-check": 51,
+    "unfinished": 3
+   }
+  },
+  "+ checks replies, degrades safely": {
+   "passed": 456,
+   "by_condition": {
+    "clean": [
+     48,
+     48
+    ],
+    "server_error": [
+     48,
+     48
+    ],
+    "rate_limit": [
+     48,
+     48
+    ],
+    "timeout": [
+     48,
+     48
+    ],
+    "lost_reply": [
+     24,
+     24
+    ],
+    "malformed": [
+     48,
+     48
+    ],
+    "null_field": [
+     48,
+     48
+    ],
+    "outage": [
+     48,
+     48
+    ],
+    "forbidden": [
+     48,
+     48
+    ],
+    "storm": [
+     48,
+     48
+    ]
+   },
+   "rules": {}
+  }
+ }
+}
