@@ -23,3 +23,7 @@ jobs:
           python scripts/build_report.py
           node scripts/prerender.mjs
           git diff --exit-code -- .
+      - name: Check that nothing on the page needs sideways scrolling, on phones or larger screens
+        run: |
+          npm install --no-save --no-package-lock --silent playwright@1
+          node scripts/check_layout.cjs

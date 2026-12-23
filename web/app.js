@@ -16,9 +16,11 @@ function replyText(e) {
 }
 
 // The run as a seismograph: one pulse per call, placed by its real time. Red pulses are calls that went wrong.
+const narrow = () => typeof window !== "undefined" && window.innerWidth <= 800;
 function trace(log) {
+  const W = narrow() ? 400 : 1000; // fewer units on a small screen, so the pulses keep their shape
   const end = Math.max(1, ...log.map((e) => e.t + (e.d ?? e.w)));
-  const x = (t) => 12 + (t / end) * 976;
+  const x = (t) => 12 + (t / end) * (W - 24);
   let d = "", bad = "", last = 0;
   for (const e of log) {
     if (e.w) continue;
@@ -29,8 +31,8 @@ function trace(log) {
     if (ok) d += p; else bad += p;
     last = a + pts.at(-1)[0];
   }
-  if (last < 1000) d += `M${last.toFixed(1)} 60H1000`;
-  return `<svg viewBox="0 0 ${Math.max(1000, Math.ceil(last))} 120" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/><path class="bad" d="${bad}"/></svg><p class="axis" aria-hidden="true"><span>0 s</span><span>${secs(end)}</span></p>`;
+  if (last < W) d += `M${last.toFixed(1)} 60H${W}`;
+  return `<svg viewBox="0 0 ${Math.max(W, Math.ceil(last))} 120" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/><path class="bad" d="${bad}"/></svg><p class="axis" aria-hidden="true"><span>0 s</span><span>${secs(end)}</span></p>`;
 }
 
 function runHtml(r) {
@@ -51,44 +53,66 @@ function showDemo(data, fault, who) {
   $("#demo-verdict").innerHTML = `<p class="stamp ${r.passed ? "ok" : "no"}">${r.passed ? "Coped" : "Did not cope"}</p>` + Object.entries(r.verdicts).map(([g, ok]) => `<p class="v"><span>${esc(g)}</span><b class="${ok ? "" : "no-t"}">${ok ? "Pass" : "Fail"}</b></p>`).join("");
 }
 
-const cell = ([k, n]) => `<td style="--p:${Math.round((k / n) * 100)}%"${k / n > 0.55 ? ' class="hi"' : ""}><b>${k}</b><span>/${n}</span></td>`;
-function grid(conditions, cols, foot) {
-  const head = `<thead><tr><th scope="col">When this breaks</th>${cols.map((c) => `<th scope="col">${esc(c.name)}</th>`).join("")}</tr></thead>`;
-  const body = Object.entries(conditions).map(([c, label]) => `<tr><th scope="row">${esc(label)}</th>${cols.map((m) => cell(m.by_condition[c])).join("")}</tr>`).join("");
-  return `${head}<tbody>${body}</tbody><tfoot><tr><th scope="row">${foot}</th>${cols.map((c) => cell(c.total)).join("")}</tr></tfoot>`;
+// On a phone each row becomes a label with its numbers underneath. The roles keep it a table for screen readers.
+const cell = ([k, n]) => `<td role="cell" style="--p:${Math.round((k / n) * 100)}%"><b>${k}</b><span>/${n}</span></td>`;
+const row = (label, cells) => `<tr role="row"><th role="rowheader" scope="row">${esc(label)}</th>${cells.map(cell).join("")}</tr>`;
+function table(first, cols, rows, foot) {
+  const head = cols.map((c, i) => `<th role="columnheader" scope="col"><i aria-hidden="true">${i + 1}</i><span>${esc(c)}</span></th>`).join("");
+  return `<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">${first}</th>${head}</tr></thead><tbody role="rowgroup">${rows.map(([l, c]) => row(l, c)).join("")}</tbody>`
+    + (foot ? `<tfoot role="rowgroup">${row(...foot)}</tfoot>` : "");
 }
+const grid = (conditions, cols, foot) => table("When this breaks", cols.map((c) => c.name), Object.entries(conditions).map(([c, label]) => [label, cols.map((m) => m.by_condition[c])]), [foot, cols.map((c) => c.total)]);
 
 function setup(data) {
   const st = data.selftest;
   $("#faults").innerHTML = choice("fault", Object.entries(data.conditions).filter(([k]) => k !== "clean"), "lost_reply");
   $("#clients").innerHTML = choice("client", data.demo.strategies.map((s, i) => [String(i), s]), "1");
+  const options = (items, on) => items.map(([k, label]) => `<option value="${esc(k)}"${k === on ? " selected" : ""}>${esc(label)}</option>`).join("");
+  $("#m-fault").innerHTML = options(Object.entries(data.conditions).filter(([k]) => k !== "clean"), "lost_reply");
+  $("#m-client").innerHTML = options(data.demo.strategies.map((s, i) => [String(i), s]), "1");
   $("#demo-message").textContent = data.demo.message;
   showDemo(data, "lost_reply", 1);
   $("#hero-trace").innerHTML = trace(data.demo.runs.storm[5].log);
   $("#strategies").innerHTML = grid(data.conditions, Object.entries(st.strategies).map(([name, s]) => ({ name, by_condition: s.by_condition, total: [s.passed, st.scenarios] })), "All scenarios");
   const names = Object.keys(st.graders);
-  $("#mistakes").innerHTML = `<thead><tr><th scope="col">Planted mistake</th>${names.map((n) => `<th scope="col">${esc(n)}</th>`).join("")}</tr></thead><tbody>`
-    + Object.keys(st.graders[names[0]].by_mistake).map((m) => `<tr><th scope="row">${esc(m)}</th>${names.map((n) => cell(st.graders[n].by_mistake[m])).join("")}</tr>`).join("")
-    + `</tbody><tfoot><tr><th scope="row">All mistakes</th>${names.map((n) => cell([st.graders[n].caught, st.planted])).join("")}</tr></tfoot>`;
+  $("#strategy-key").innerHTML = Object.keys(st.strategies).map((n) => `<li>${esc(n)}</li>`).join("");
+  $("#mistakes").innerHTML = table("Planted mistake", names, Object.keys(st.graders[names[0]].by_mistake).map((m) => [m, names.map((n) => st.graders[n].by_mistake[m])]), ["All mistakes", names.map((n) => [st.graders[n].caught, st.planted])]);
   $("#models").innerHTML = data.models.length
     ? grid(data.conditions, data.models.map((m) => ({ name: m.name, by_condition: m.by_condition, total: [m.broken_passed, m.broken_runs] })), "All runs with something broken")
     : "<tbody><tr><td>The models are still running. Their scores will appear here.</td></tr></tbody>";
+  const count = (r) => data.models.reduce((sum, m) => sum + (m.rules[r] ?? 0), 0);
   $("#rules").innerHTML = data.models.length
-    ? `<thead><tr><th scope="col">Rule broken</th>${data.models.map((m) => `<th scope="col">${esc(m.name)}</th>`).join("")}</tr></thead><tbody>`
-      + Object.entries(data.rules).filter(([r]) => data.models.some((m) => m.rules[r])).sort(([a], [b]) => data.models.reduce((s, m) => s + (m.rules[b] ?? 0) - (m.rules[a] ?? 0), 0))
-        .map(([r, label]) => `<tr><th scope="row">${esc(label)}</th>${data.models.map((m) => cell([m.rules[r] ?? 0, m.broken_runs])).join("")}</tr>`).join("") + "</tbody>"
+    ? table("Rule broken", data.models.map((m) => m.name), Object.entries(data.rules).filter(([r]) => count(r)).sort(([a], [b]) => count(b) - count(a)).map(([r, label]) => [label, data.models.map((m) => [m.rules[r] ?? 0, m.broken_runs])]))
     : "";
 }
 
 function start() {
-  const pick = (n) => $(`input[name=${n}]:checked`).value;
   const data = JSON.parse($("#demo-data").textContent);
-  $("#controls").addEventListener("change", () => showDemo(data, pick("fault"), pick("client")));
-  showDemo(data, pick("fault"), pick("client")); // the browser may have restored an earlier choice
-  const box = $("#browse");
-  if (!box) return;
-  let all;
+  const pick = (n) => $(`input[name=${n}]:checked`).value;
   const show = () => {
+    $("#m-fault").value = pick("fault");
+    $("#m-client").value = pick("client");
+    showDemo(data, pick("fault"), pick("client"));
+  };
+  // Phones get two menus instead of the buttons, so the result stays in view. Both set the same choice.
+  $("#controls").addEventListener("change", (e) => {
+    const group = { "m-fault": "fault", "m-client": "client" }[e.target.id];
+    if (group) $(`input[name=${group}][value="${e.target.value}"]`).checked = true;
+    show();
+  });
+  const drawHero = () => { $("#hero-trace").innerHTML = trace(data.demo.runs.storm[5].log); };
+  show(); // the browser may have restored an earlier choice
+  if (narrow()) drawHero();
+  let was = narrow(), all;
+  window.addEventListener("resize", () => {
+    if (was === narrow()) return;
+    was = narrow();
+    drawHero();
+    show();
+    if (all) browse();
+  });
+  const box = $("#browse");
+  const browse = () => {
     const [m, c, t] = ["#b-model", "#b-fault", "#b-task"].map((s) => $(s).value);
     const r = all.runs.find((x) => x.model === m && x.scenario === `${t}/${c}`);
     $("#b-out").innerHTML = r ? `<p class="quote">${esc(all.messages[r.scenario])}</p><div class="trace">${trace(r.log)}</div>${runHtml(r)}<p class="stamp ${r.passed ? "ok" : "no"}">${r.passed ? "Coped" : "Did not cope"}</p>`
@@ -100,12 +124,12 @@ function start() {
       const res = await fetch("data/runs.json");
       if (!res.ok) throw new Error(res.status);
       all = await res.json();
-      show();
+      browse();
     } catch {
       all = undefined;
       $("#b-out").innerHTML = "<p>The runs did not load. Close this and open it again to retry.</p>";
     }
   });
-  box.addEventListener("change", () => all && show());
+  box.addEventListener("change", () => all && browse());
 }
 if (typeof window !== "undefined") start();
